@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clau Vila - Clases de Matemática Online | Profesora Particular</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 40px 20px;
+            animation: fadeIn 1.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        h1 {
+            font-size: 4em;
+            margin-bottom: 25px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            font-weight: 400;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .cta-button.secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            font-size: 2em;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+        .features {
+            padding: 120px 20px;
+            background: #ffffff;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        .section-tag {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .section-title {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: #1a202c;
+            font-weight: 800;
+        }
+        .section-description {
+            font-size: 1.2em;
+            color: #718096;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 50px;
+            border-radius: 30px;
+            transition: all 0.5s ease;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-15px);
+            background: white;
+            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.15);
+        }
+        .feature-icon {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            display: block;
+        }
+        .experience {
+            padding: 120px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 70px;
+        }
+        .stat-item {
+            padding: 40px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat-number {
+            font-size: 4em;
+            font-weight: 800;
+            display: block;
+        }
+        .services {
+            padding: 120px 20px;
+            background: #f7fafc;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            padding: 45px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 25px;
+            transition: 0.4s;
+        }
+        .service-card:hover { transform: scale(1.05); }
+        .contact {
+            padding: 120px 20px;
+            background: #1a202c;
+            color: white;
+            text-align: center;
+        }
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        .contact-card {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .contact-card a { color: white; text-decoration: none; font-weight: bold; }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px; height: 70px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .cta-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✨ Profesora Especializada en Matemática</div>
+            <h1><span class="gradient-text">Clau Vila</span><br>Matemática Online</h1>
+            <p class="subtitle">Transformo desafíos matemáticos en éxitos académicos. Clases particulares personalizadas que se adaptan a tu ritmo y estilo de aprendizaje.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/5491125516023?text=Hola%20Clau,%20me%20interesa%20conocer%20más%20sobre%20las%20clases%20de%20matemática" target="_blank" class="cta-button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    Consulta por WhatsApp
+                </a>
+                <a href="#services" class="cta-button secondary">Ver Niveles y Precios</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Por qué elegir mis clases</span>
+                <h2 class="section-title">Excelencia en la Enseñanza</h2>
+                <p class="section-description">Un enfoque integral que combina experiencia pedagógica, dedicación personalizada y resultados comprobados</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Metodología Personalizada</h3>
+                    <p>Cada estudiante es único. Adapto mi enseñanza a tu forma de aprender, ritmo y objetivos específicos para maximizar tu comprensión.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💻</span>
+                    <h3>Clases 100% Online</h3>
+                    <p>Aprende desde donde estés con tecnología de videollamada profesional. Pizarra digital, recursos interactivos y material compartido en tiempo real.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>Resultados Garantizados</h3>
+                    <p>Trayectoria comprobada con cientos de alumnos que han mejorado sus calificaciones y superado sus desafíos matemáticos.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⏰</span>
+                    <h3>Horarios Flexibles</h3>
+                    <p>Coordinamos las clases según tu disponibilidad. Mañana, tarde o noche, nos adaptamos a tu agenda para que nada te impida aprender.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📚</span>
+                    <h3>Material Completo</h3>
+                    <p>Guías de ejercicios, resúmenes teóricos y recursos complementarios diseñados específicamente para reforzar cada tema trabajado.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <h3>Soporte Continuo</h3>
+                    <p>Consultas entre clases por WhatsApp. Siempre disponible para resolver dudas puntuales y mantener tu progreso constante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience">
+        <div class="container">
+            <h2>Experiencia que Marca la Diferencia</h2>
+            <p style="max-width:900px; margin: 30px auto; font-size: 1.2em;">Mi compromiso es que cada estudiante no solo apruebe, sino que desarrolle una comprensión profunda de la matemática. Trabajo desde las bases hasta los conceptos más avanzados, siempre con paciencia, claridad y dedicación absoluta.</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">∞</span>
+                    <p>Pasión por Enseñar</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <p>Alumnos Exitosos</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <p>Dedicación Personal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Niveles Disponibles</span>
+                <h2 class="section-title">Programas Académicos</h2>
+                <p class="section-description">Clases diseñadas específicamente para cada nivel educativo.</p>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <span style="font-size:2em">📖</span>
+                    <h3>Nivel Primario</h3>
+                    <p>Construcción de bases sólidas en aritmética, geometría básica y resolución de problemas.</p>
+                </div>
+                <div class="service-card">
+                    <span style="font-size:2em">🔢</span>
+                    <h3>Nivel Secundario</h3>
+                    <p>Álgebra, geometría, trigonometría, funciones y análisis matemático.</p>
+                </div>
+                <div class="service-card">
+                    <span style="font-size:2em">🎓</span>
+                    <h3>Ingreso Universitario</h3>
+                    <p>Preparación intensiva para exámenes de ingreso, CBC y estrategias de resolución efectivas.</p>
+                </div>
+                <div class="service-card">
+                    <span style="font-size:2em">💼</span>
+                    <h3>Adultos / Terciario</h3>
+                    <p>Clases adaptadas para quienes retoman estudios con un enfoque práctico.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <h2>¡Comencemos Hoy Mismo!</h2>
+            <p style="margin-bottom: 40px; opacity: 0.8;">No dejes pasar más tiempo. El momento de mejorar en matemática es ahora.</p>
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <p>📱 WhatsApp</p>
+                    <a href="https://wa.me/5491125516023" target="_blank">+54 9 11 2551-6023</a>
+                </div>
+                <div class="contact-card">
+                    <p>📧 Email</p>
+                    <a href="mailto:Claudiavila@gmail.com">Claudiavila@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <p>🕐 Horario</p>
+                    <p>Lunes a Sábado: 9:00 - 20:00 hs</p>
+                </div>
+            </div>
+            <a href="https://wa.me/5491125516023?text=Hola%20Clau,%20me%20interesa%20conocer%20más%20sobre%20las%20clases%20de%20matemática" target="_blank" class="cta-button">
+                Escribime por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <a href="https://wa.me/5491125516023" class="whatsapp-float" target="_blank">
+        <svg width="35" height="35" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <footer>
+        <p>&copy; 2025 Clau Vila - Matemática Online. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
